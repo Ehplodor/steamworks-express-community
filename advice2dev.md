@@ -1,155 +1,282 @@
-# 🛠️ Guide d'Intégration Concrète pour Développeurs (Advice2Dev)
+# 🛠️ Guide d'Intégration Concrète & Manuel Développeur (Advice2Dev)
 
 > **SteamWorks Express for Godot 4 (v1.0.0)**  
-> Ce guide explique pas à pas comment intégrer et utiliser `SteamManager` dans n'importe quel jeu Godot 4.
+> Ce manuel fournit un guide pas-à-pas exhaustif pour intégrer, configurer, tester et publier un jeu Godot 4 avec Steamworks.
 
 ---
 
-## ⚡ 1. Intégration dans un projet Godot 4 (En 3 étapes)
+## 📑 Table des Matières
 
-### Étape 1 : Glisser-déposer le dossier `addons`
-Copiez le dossier `addons/steamworks_express` directement dans le dossier `res://addons/` de votre jeu Godot 4.
-
-### Étape 2 : Activer le Plugin
-Dans l'éditeur Godot 4 :
-1. Allez dans **Projet** ➔ **Paramètres du projet** ➔ Onglet **Plugins**.
-2. Cochez **Activer** à côté de **SteamWorks Express**.
-3. *C'est tout !* Le singleton `SteamManager` est automatiquement disponible partout dans votre code via le chemin `/root/SteamManager` (ou simplement `SteamManager`).
-
-### Étape 3 : Installer GodotSteam (Pour les builds de production)
-- Téléchargez l'addon **GodotSteam** depuis l'**AssetLib** de Godot ou depuis [godotsteam.com](https://godotsteam.com).
-- Si GodotSteam n'est pas présent lors du développement local, `SteamManager` bascule automatiquement en **Mode Mock (Simulation)** sans faire planter le jeu.
+1. [Architecture & Installation Rapide](#1-architecture--installation-rapide)
+2. [Configuration du Portail Steamworks Partner](#2-configuration-du-portail-steamworks-partner)
+3. [Exemples de Code Concrets (Copier-Coller)](#3-exemples-de-code-concrets-copier-coller)
+4. [Référence Complète de l'API & Signaux](#4-référence-complète-de-lapi--signaux)
+5. [Exportation & Déploiement (Windows, Mac, Linux, Steam Deck)](#5-exportation--déploiement-windows-mac-linux-steam-deck)
+6. [Guide de Dépannage & FAQ Développeur](#6-guide-de-dépannage--faq-développeur)
+7. [Intégration Automatisée par Assistant IA (AGENTS.md)](#7-intégration-automatisée-par-assistant-ia-agentsmd)
 
 ---
 
-## 💻 2. Exemples Concrets d'Utilisation dans un Jeu
+## ⚡ 1. Architecture & Installation Rapide
 
-### Cas n°1 : Débloquer un Succès (ex: Vaincre un Boss ou Finir un niveau)
-
-Dans le script de votre Boss ou de votre contrôleur de fin de niveau :
-
-```gdscript
-extends CharacterBody2D
-
-signal boss_defeated
-
-func _on_boss_health_depleted() -> void:
-	print("Boss vaincu !")
-	
-	# 🏆 1 ligne suffit pour débloquer le succès Steam
-	SteamManager.unlock_achievement("ACH_KILL_FINAL_BOSS")
+### 1.1 Structure des Fichiers
+```
+votre_projet_godot/
+├── addons/
+│   └── steamworks_express/
+│       ├── plugin.cfg
+│       ├── steamworks_express_plugin.gd
+│       └── steam_manager.gd          <-- Singleton Autoload
+├── res://scenes/
+├── steam_appid.txt                   <-- Requis pour les tests locaux (ex: 480)
 ```
 
+### 1.2 Procédure d'installation (3 minutes)
+
+1. **Copier le dossier Addon** :  
+   Copiez `addons/steamworks_express` dans le dossier `res://addons/` de votre projet.
+
+2. **Activer le Plugin** :  
+   Dans Godot 4 : **Projet** ➔ **Paramètres du projet** ➔ Onglet **Plugins** ➔ Cochez **Activer** à côté de `SteamWorks Express`.  
+   *Résultat* : Le singleton `SteamManager` est immédiatement disponible de manière globale dans tout votre code GDScript.
+
+3. **Ajouter l'extension GodotSteam (Production)** :  
+   - Ouvrez l'onglet **AssetLib** dans Godot 4.
+   - Cherchez **GodotSteam GDExtension** et installez-le.
+   - *Note de sécurité* : Si GodotSteam n'est pas installé lors du développement local ou si Steam est fermé, `SteamManager` bascule automatiquement en **Mode Mock (Offline)** sans planter.
+
 ---
 
-### Cas n°2 : Sauvegarde & Chargement Automatique dans le Steam Cloud
+## 🛠️ 2. Configuration du Portail Steamworks Partner
 
-Dans votre script de gestion de sauvegarde (`SaveSystem.gd`) :
+Avant que les succès, statistiques et sauvegardes Cloud ne fonctionnent en production, vous devez les déclarer sur la plateforme [Steamworks Partner](https://partner.steamgames.com).
 
+### 2.1 Déclaration des Succès (Achievements)
+1. Allez dans **Admin App** ➔ **Statistiques & Succès** ➔ **Succès**.
+2. Créez votre succès :
+   - **ID de l'API** (ex: `ACH_KILL_FINAL_BOSS`) : *Doit correspondre exactement au nom passé dans GDScript.*
+   - **Nom d'affichage** (ex: *Tueur de Dragon*)
+   - **Description** (ex: *Vaincre le boss du niveau 5*)
+   - **Icônes** : Importez les images 64x64px (Débloqué et Verrouillé).
+3. Cliquez sur **Enregistrer** puis **Publier les modifications**.
+
+### 2.2 Déclaration des Statistiques (Stats)
+1. Allez dans **Admin App** ➔ **Statistiques & Succès** ➔ **Statistiques**.
+2. Ajoutez une statistique :
+   - **ID de l'API** (ex: `stat_total_kills`)
+   - **Type** : `INT` (Entier)
+   - **Nom d'affichage** : Ennemis tués
+3. Publiez les modifications.
+
+### 2.3 Configuration du Steam Cloud (Remote Storage)
+1. Allez dans **Configuration App** ➔ **Steam Cloud**.
+2. Définissez le quota par utilisateur (ex: `100 MB` et `1000 fichiers`).
+3. (Optionnel) Définissez des règles d'auto-cloud si vous souhaitez que Steam gère les sauvegardes de manière transparente, ou utilisez `SteamManager.save_cloud_file()` pour un contrôle précis en code.
+
+---
+
+## 💻 3. Exemples de Code Concrets (Copier-Coller)
+
+### 3.1 Débloquer un Succès & Mettre à Jour les Stats
 ```gdscript
 extends Node
 
-const SAVE_FILE_NAME: String = "player_save.json"
+# Lors de la victoire du joueur
+func on_boss_defeated() -> void:
+	# 1. Débloquer le succès Steam
+	SteamManager.unlock_achievement("ACH_KILL_FINAL_BOSS")
+	
+	# 2. Incrémenter la statistique du nombre de victoires
+	var current_wins: int = SteamManager.get_stat_int("stat_boss_wins")
+	SteamManager.set_stat_int("stat_boss_wins", current_wins + 1)
+```
 
-## Sauvegarder la progression du joueur
-func save_game(player_data: Dictionary) -> void:
-	var json_string = JSON.stringify(player_data)
-	
-	# ☁️ Sauvegarde dans le Steam Cloud
-	var success = SteamManager.save_cloud_file(SAVE_FILE_NAME, json_string)
-	if success:
-		print("Partie sauvegardée sur Steam Cloud avec succès !")
+### 3.2 Système Complet de Sauvegarde / Chargement Cloud (JSON)
+```gdscript
+extends Node
 
-## Charger la progression du joueur
-func load_game() -> Dictionary:
-	# ☁️ Relecture depuis le Steam Cloud
-	var json_string = SteamManager.load_cloud_file(SAVE_FILE_NAME)
+const SAVE_PATH: String = "user_profile.json"
+
+## Sauvegarder la progression
+func save_player_data(coins: int, level: int, inventory: Array) -> bool:
+	var save_dict: Dictionary = {
+		"coins": coins,
+		"level": level,
+		"inventory": inventory,
+		"timestamp": Time.get_unix_time_from_system()
+	}
 	
-	if json_string.is_empty():
-		print("Aucune sauvegarde distante trouvée, création d'une nouvelle partie.")
-		return {"level": 1, "coins": 0}
-	
+	var json_payload: String = JSON.stringify(save_dict)
+	return SteamManager.save_cloud_file(SAVE_PATH, json_payload)
+
+## Charger la progression
+func load_player_data() -> Dictionary:
+	if not SteamManager.cloud_file_exists(SAVE_PATH):
+		print("Aucune sauvegarde cloud trouvée.")
+		return {}
+		
+	var json_payload: String = SteamManager.load_cloud_file(SAVE_PATH)
 	var json = JSON.new()
-	var parse_result = json.parse(json_string)
-	if parse_result == OK:
+	if json.parse(json_payload) == OK:
 		return json.data
-	
 	return {}
 ```
 
----
-
-### Cas n°3 : Afficher le Statut du Joueur dans la Liste d'Amis Steam (Rich Presence)
-
-Mettez à jour le statut au changement de scène ou d'état de jeu :
-
+### 3.3 Rich Presence Dynamique (Statut dans la liste d'amis Steam)
 ```gdscript
-# Dans le script de votre Menu Principal
+extends Node
+
+# Dans le Menu Principal
 func _ready() -> void:
 	SteamManager.set_status_presence("Dans le Menu Principal")
 
-# Dans le script d'un Niveau de Donjon
-func _on_level_entered(level_name: String) -> void:
-	SteamManager.set_status_presence("Explore : " + level_name)
+# Lors du lancement d'un niveau
+func enter_dungeon(dungeon_name: String, floor_num: int) -> void:
+	var status_str = "Explore %s (Étage %d)" % [dungeon_name, floor_num]
+	SteamManager.set_status_presence(status_str)
 
-# Lors d'un combat contre un boss
-func _on_boss_fight_started() -> void:
-	SteamManager.set_status_presence("En combat contre le Dragon !")
+# Combat contre un Boss
+func enter_boss_room(boss_name: String) -> void:
+	SteamManager.set_status_presence("Combat de Boss : %s" % boss_name)
 ```
 
----
-
-### Cas n°4 : Statistiques du Joueur (Nombre d'ennemis tués, Score)
-
-Incrémentez et enregistrez les statistiques de jeu :
-
-```gdscript
-var total_kills: int = 0
-
-func _on_enemy_killed() -> void:
-	total_kills += 1
-	
-	# 📊 Mettre à jour la statistique d'ennemis tués sur Steam
-	SteamManager.set_stat_int("stat_total_kills", total_kills)
-```
-
----
-
-### Cas n°5 : Ouvrir l'Overlay Steam depuis le Menu Pause
-
-Dans le script de votre UI / Menu Pause :
-
+### 3.4 Menu Pause & Overlay Steam
 ```gdscript
 extends Control
 
-func _on_friends_button_pressed() -> void:
-	# Opens the Steam Friends / Invite Overlay
+func _on_open_friends_pressed() -> void:
 	SteamManager.open_overlay("Friends")
 
-func _on_community_button_pressed() -> void:
-	# Opens the game's Community Hub on Steam
+func _on_open_achievements_pressed() -> void:
+	SteamManager.open_overlay("Achievements")
+
+func _on_open_community_pressed() -> void:
 	SteamManager.open_overlay("Community")
 
-func _on_store_button_pressed() -> void:
-	# Opens a web page in the Steam browser overlay
+func _on_open_store_pressed() -> void:
 	SteamManager.open_overlay_url("https://store.steampowered.com/app/VOTRE_APPID")
 ```
 
 ---
 
-## 🛡️ 3. Bonnes Pratiques pour le Déploiement
+## 📚 4. Référence Complète de l'API & Signaux
 
-1. **Passer à l'AppID réel de votre jeu** :
-   - Pour les tests locaux : Conservez le fichier `steam_appid.txt` avec `480` (Spacewar).
-   - Lors de la préparation de votre build finale sur Steamworks : Remplacez `480` par votre propre AppID Steam attribué par Valve.
-   
-2. **Gestion des joueurs Hors-Ligne** :
-   - Aucune vérification manuelle n'est requise dans votre code de jeu. Si un joueur lance votre jeu sans connexion Internet ou sans l'application Steam ouverte, `SteamManager` bascule automatiquement en mode **Mock/Simulé** sans générer d'erreurs ou de plantages.
+### 4.1 Variables du Singleton `SteamManager`
+- `VERSION` (`String`) : Version du wrapper (`"1.0.0"`).
+- `is_steam_initialized` (`bool`) : `true` si connecté à l'API Steam.
+- `is_mock_mode` (`bool`) : `true` si en mode simulation hors-ligne.
+- `app_id` (`int`) : AppID Steam configuré (défaut : `480`).
+- `steam_id` (`int`) : Steam ID 64-bit du joueur.
+- `persona_name` (`String`) : Pseudo du profil Steam.
 
-3. **Événements & Signaux** :
-   - Vous pouvez vous connecter aux signaux globaux pour réagir aux événements Steam dans vos UIs :
-     ```gdscript
-     SteamManager.steam_initialized.connect(func(success, persona_name):
-         print("Steam connecté : ", persona_name if success else "Hors-ligne")
-     )
-     ```
+### 4.2 Signaux
+```gdscript
+signal steam_initialized(success: bool, persona_name: String)
+signal achievement_unlocked(achievement_name: String)
+signal stat_updated(stat_name: String, new_value: int)
+signal cloud_save_completed(file_name: String, success: bool)
+signal overlay_toggled(active: bool)
+```
+
+### 4.3 Méthodes Générales & Utilisateur
+```gdscript
+initialize_steam(custom_app_id: int = -1) -> bool
+get_steam_id() -> int
+get_persona_name() -> String
+```
+
+### 4.4 Méthodes Succès & Stats
+```gdscript
+unlock_achievement(api_name: String) -> bool
+clear_achievement(api_name: String) -> bool
+is_achievement_unlocked(api_name: String) -> bool
+set_stat_int(api_name: String, value: int) -> bool
+get_stat_int(api_name: String) -> int
+store_stats() -> bool
+```
+
+### 4.5 Méthodes Cloud Save
+```gdscript
+save_cloud_file(file_name: String, content: String) -> bool
+load_cloud_file(file_name: String) -> String
+delete_cloud_file(file_name: String) -> bool
+cloud_file_exists(file_name: String) -> bool
+```
+
+### 4.6 Méthodes Rich Presence & Overlay
+```gdscript
+set_rich_presence(key: String, value: String) -> bool
+set_status_presence(status_text: String) -> void
+clear_rich_presence() -> void
+open_overlay(dialog: String = "Friends") -> void
+open_overlay_url(url: String) -> void
+```
+
+---
+
+## 📦 5. Exportation & Déploiement (Windows, Mac, Linux, Steam Deck)
+
+### 5.1 Fichiers Requis lors des Tests Locaux
+Garder le fichier `steam_appid.txt` (contenant `480` ou votre AppID) à la racine de votre dossier de projet lors des tests dans l'éditeur.
+
+### 5.2 Exportation de la Build Finale pour Steam (SteamPipe)
+1. Exporter votre jeu depuis Godot 4 (**Projet** ➔ **Exporter**).
+2. Vérifier que la bibliothèque Steam API correspondante est incluse dans le dossier d'export :
+   - **Windows** : `steam_api64.dll` (ou `godotsteam.dll`)
+   - **Linux / Steam Deck** : `libsteam_api.so`
+   - **macOS** : `libsteam_api.dylib`
+3. **Important pour SteamPipe** : Retirez le fichier `steam_appid.txt` du paquet final envoyé sur Steam. Lorsque le jeu est lancé depuis le client Steam, Steam injecte automatiquement l'AppID.
+
+---
+
+## ❓ 6. Guide de Dépannage & FAQ Développeur
+
+### Q1 : `SteamManager.is_steam_initialized` renvoie `false` (Mode Mock). Pourquoi ?
+- **Cause 1** : L'application Steam desktop est fermée.  
+  *Solution* : Lancez le client Steam et connectez-vous.
+- **Cause 2** : Le fichier `steam_appid.txt` est absent de la racine du projet lors du test local.  
+  *Solution* : Créez un fichier texte `steam_appid.txt` contenant `480` à la racine.
+- **Cause 3** : L'extension GodotSteam n'est pas activée.  
+  *Solution* : Installez GodotSteam depuis l'AssetLib ou godotsteam.com.
+
+### Q2 : Le succès se débloque en jeu, mais n'apparaît pas sur mon profil Steam.
+- Vérifiez que l'**ID de l'API** du succès dans `unlock_achievement("MON_ID")` correspond **exactement** (respect de la casse) à l'ID déclaré dans le tableau de bord Steamworks Partner.
+- Assurez-vous d'avoir cliqué sur **Publier les modifications** dans le portail Steamworks.
+
+### Q3 : Comment réinitialiser tous les succès pour tester à nouveau ?
+Utilisez la méthode `clear_achievement` dans votre code :
+```gdscript
+SteamManager.clear_achievement("ACH_KILL_FINAL_BOSS")
+```
+Ou dans la console du client Steam (Win + R ➔ `steam://open/console`) :
+```text
+achievement_clear 480 ACH_KILL_FINAL_BOSS
+```
+
+### Q4 : Est-ce que SteamWorks Express fonctionne sur Steam Deck ?
+Oui ! Steam Deck exécute SteamOS (basé sur Linux Arch/Proton). `SteamManager` fonctionne de manière 100% transparente sur Steam Deck sans aucune modification de code.
+
+---
+
+## 🤖 7. Intégration Automatisée par Assistant IA (AGENTS.md)
+
+Si vous développez avec un assistant IA (Antigravity, Cursor, Gemini, Claude, Copilot, ChatGPT), vous pouvez **délégué 100% de l'intégration Steamworks** à votre agent IA en lui fournissant simplement le fichier [`AGENTS.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/AGENTS.md).
+
+### 7.1 Pourquoi utiliser `AGENTS.md` avec votre IA ?
+Le fichier `AGENTS.md` contient le protocole strict et les instructions opérationnelles que l'IA doit suivre :
+- **Zéro crash** : L'IA apprend qu'elle doit toujours passer par `SteamManager` et ne jamais appeler l'API `Steam` brute directement.
+- **Règles de code** : L'IA sait qu'elle n'a pas besoin d'ajouter de blocs `if Steam != null` superflus dans votre code de jeu, car `SteamManager` gère les replis hors-ligne automatiquement.
+
+### 7.2 Prompts Prêts à l'Emploi pour votre Assistant IA
+
+Voici des exemples de prompts que vous pouvez copier-coller directement à votre IA dans votre IDE (ex: Cursor, Antigravity) :
+
+#### Prompt 1 : Intégrer SteamWorks Express dans un projet existant
+> *"Lis le fichier `AGENTS.md` et configure le projet pour utiliser SteamWorks Express. Inscris `SteamManager` sous Autoload dans `project.godot` et vérifie la présence de `steam_appid.txt` avec l'AppID 480."*
+
+#### Prompt 2 : Ajouter des Succès Automatiquement
+> *"Lis `AGENTS.md`. Dans le script `res://scenes/victory_screen.gd`, utilise `SteamManager.unlock_achievement("ACH_WIN_GAME")` lorsque le joueur termine le niveau."*
+
+#### Prompt 3 : Automatiser le Cloud Save
+> *"Consulte `AGENTS.md`. Modifie mon script `SaveManager.gd` pour sauvegarder automatiquement le dictionnaire `player_data` au format JSON dans le Steam Cloud avec `SteamManager.save_cloud_file("save.json", content)`."*
+
