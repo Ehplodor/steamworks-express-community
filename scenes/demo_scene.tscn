@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://c8xsteamworksm"]
+[gd_scene format=3 uid="uid://bg661sqd0is3q"]
 
-[ext_resource type="Script" path="res://scenes/demo_scene.gd" id="1_demoscene"]
+[ext_resource type="Script" uid="uid://cv8o1dldc56cf" path="res://scenes/demo_scene.gd" id="1_demoscene"]
 
-[node name="DemoScene" type="Control"]
+[node name="DemoScene" type="Control" unique_id=2046613340]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,7 +11,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_demoscene")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=563490903]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,170 +23,170 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1813816135]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="HeaderPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+[node name="HeaderPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1846059536]
 layout_mode = 2
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HeaderPanel"]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HeaderPanel" unique_id=1534956377]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox"]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox" unique_id=1118284632]
 layout_mode = 2
 text = "⚡ SteamWorks Express v1.0.0 for Godot 4"
 
-[node name="StatusBadge" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox"]
+[node name="StatusBadge" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox" unique_id=1502670763]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "CONNECTING..."
 horizontal_alignment = 1
 
-[node name="UserInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox"]
+[node name="UserInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox" unique_id=1874993182]
 layout_mode = 2
 text = "Player: Loading..."
 horizontal_alignment = 2
 
-[node name="MainBody" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="MainBody" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1850763270]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="LeftColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody"]
+[node name="LeftColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody" unique_id=1383489146]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="AchPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn"]
+[node name="AchPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn" unique_id=1885921149]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel"]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel" unique_id=768388024]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox" unique_id=1321194140]
 layout_mode = 2
 text = "🏆 Achievements Tester"
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox"]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox" unique_id=1341527127]
 layout_mode = 2
 
-[node name="UnlockWinBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox"]
+[node name="UnlockWinBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox" unique_id=1063739050]
 layout_mode = 2
 text = "Unlock Win Ach"
 
-[node name="UnlockTravelBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox"]
+[node name="UnlockTravelBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox" unique_id=189968353]
 layout_mode = 2
 text = "Unlock Travel Ach"
 
-[node name="ResetAchBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox"]
+[node name="ResetAchBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox" unique_id=642615388]
 layout_mode = 2
 text = "Reset All"
 
-[node name="StatsPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn"]
+[node name="StatsPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn" unique_id=235144952]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel"]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel" unique_id=12546388]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox" unique_id=2054541854]
 layout_mode = 2
 text = "📊 Stats Tester"
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox"]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox" unique_id=1476662815]
 layout_mode = 2
 
-[node name="AddKillBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox"]
+[node name="AddKillBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox" unique_id=540084104]
 layout_mode = 2
 text = "+1 Kill"
 
-[node name="AddScoreBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox"]
+[node name="AddScoreBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox" unique_id=93549462]
 layout_mode = 2
 text = "+500 Score"
 
-[node name="StatsLabel" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox"]
+[node name="StatsLabel" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox" unique_id=454515095]
 layout_mode = 2
 text = "Kills: 0  |  Score: 0"
 
-[node name="CloudPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn"]
+[node name="CloudPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn" unique_id=229991431]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel"]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel" unique_id=672664379]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox" unique_id=980560387]
 layout_mode = 2
 text = "☁️ Steam Cloud Save"
 
-[node name="CloudInput" type="LineEdit" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox"]
+[node name="CloudInput" type="LineEdit" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox" unique_id=2060860393]
 layout_mode = 2
 placeholder_text = "Enter JSON save state..."
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox"]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox" unique_id=1343423348]
 layout_mode = 2
 
-[node name="SaveCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox"]
+[node name="SaveCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox" unique_id=1018014269]
 layout_mode = 2
 text = "Save to Cloud"
 
-[node name="LoadCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox"]
+[node name="LoadCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox" unique_id=216645586]
 layout_mode = 2
 text = "Load from Cloud"
 
-[node name="PresencePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn"]
+[node name="PresencePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn" unique_id=264620770]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel"]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel" unique_id=1841486604]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox" unique_id=577856064]
 layout_mode = 2
 text = "💬 Rich Presence & Overlay"
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox"]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox" unique_id=1201205784]
 layout_mode = 2
 
-[node name="MenuPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox"]
+[node name="MenuPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox" unique_id=1082896363]
 layout_mode = 2
 text = "Status: Menu"
 
-[node name="DungeonPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox"]
+[node name="DungeonPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox" unique_id=1304089073]
 layout_mode = 2
 text = "Status: Dungeon"
 
-[node name="BossPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox"]
+[node name="BossPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox" unique_id=996608377]
 layout_mode = 2
 text = "Status: Boss"
 
-[node name="HBoxOverlay" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox"]
+[node name="HBoxOverlay" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox" unique_id=1621261677]
 layout_mode = 2
 
-[node name="FriendsOverlayBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay"]
+[node name="FriendsOverlayBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay" unique_id=414683628]
 layout_mode = 2
 text = "Overlay: Friends"
 
-[node name="StoreOverlayBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay"]
+[node name="StoreOverlayBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay" unique_id=560067115]
 layout_mode = 2
 text = "Overlay: Store"
 
-[node name="RightColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody"]
+[node name="RightColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody" unique_id=1582577869]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ConsolePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/RightColumn"]
+[node name="ConsolePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/RightColumn" unique_id=290735692]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel"]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel" unique_id=1431627239]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox"]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox" unique_id=890353122]
 layout_mode = 2
 text = "📜 Event Log Console"
 
-[node name="ConsoleOutput" type="TextEdit" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox"]
+[node name="ConsoleOutput" type="TextEdit" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox" unique_id=452621952]
 layout_mode = 2
 size_flags_vertical = 3
 editable = false
