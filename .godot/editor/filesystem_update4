@@ -1,2 +1,3 @@
 res://scenes/demo_scene.tscn
 res://addons/steamworks_express/steam_manager.gd
+res://scenes/demo_scene.gd
