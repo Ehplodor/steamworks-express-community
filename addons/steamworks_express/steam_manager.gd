@@ -208,7 +208,15 @@ func save_cloud_file(file_name: String, content: String) -> bool:
 	if is_steam_initialized and _steam_ref != null:
 		if _steam_ref.has_method("fileWrite"):
 			var buffer = content.to_utf8_buffer()
-			var success: bool = _steam_ref.fileWrite(file_name, buffer, buffer.size())
+			var res = _steam_ref.fileWrite(file_name, buffer, buffer.size())
+			var success: bool = false
+			if typeof(res) == TYPE_BOOL:
+				success = res
+			elif typeof(res) == TYPE_DICTIONARY:
+				success = res.get("ret", false) or res.get("success", false) or res.get("result", false)
+			elif typeof(res) == TYPE_INT:
+				success = (res == 1)
+
 			cloud_save_completed.emit(file_name, success)
 			print("[SteamWorks Express] Cloud save '%s': %s" % [file_name, "SUCCESS" if success else "FAILED"])
 			return success
@@ -226,7 +234,17 @@ func load_cloud_file(file_name: String) -> String:
 			if _steam_ref.has_method("getFileSize"):
 				file_size = _steam_ref.getFileSize(file_name)
 			var data = _steam_ref.fileRead(file_name, file_size)
-			if typeof(data) == TYPE_PACKED_BYTE_ARRAY:
+			
+			if typeof(data) == TYPE_DICTIONARY:
+				if data.has("buf"):
+					var buf = data.get("buf")
+					if typeof(buf) == TYPE_PACKED_BYTE_ARRAY:
+						return buf.get_string_from_utf8()
+					elif typeof(buf) == TYPE_STRING:
+						return buf
+				elif data.has("content"):
+					return str(data.get("content"))
+			elif typeof(data) == TYPE_PACKED_BYTE_ARRAY:
 				return data.get_string_from_utf8()
 			elif typeof(data) == TYPE_STRING:
 				return data

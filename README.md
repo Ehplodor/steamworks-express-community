@@ -2,7 +2,8 @@
 
 > **Ultra-lightweight, zero-config GDScript wrapper for Steamworks in Godot 4.**  
 > Add Steam Achievements, Stats, Cloud Save, and Rich Presence to your Godot 4 game in under 60 seconds — without complex C++ compilation or messy boilerplates.  
-> 📜 **Version History & Accomplishments Log**: See [`history.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/history.md)
+> 📜 **Version History**: See [`history.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/history.md)  
+> 🛠️ **Developer Integration Guide**: See [`advice2dev.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/advice2dev.md)
 
 ---
 
