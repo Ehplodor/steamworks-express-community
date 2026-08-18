@@ -50,25 +50,31 @@ func _update_ui_state(initialized: bool, mock: bool, persona: String, id_val: in
 # --- ACHIEVEMENTS ---
 
 func _on_unlock_win_btn_pressed() -> void:
-	_get_steam_manager().unlock_achievement("ACH_WIN_ONE_GAME")
+	var sm = _get_steam_manager()
+	if sm != null: sm.unlock_achievement("ACH_WIN_ONE_GAME")
 
 func _on_unlock_travel_btn_pressed() -> void:
-	_get_steam_manager().unlock_achievement("ACH_TRAVEL_FAR_ACCUM")
+	var sm = _get_steam_manager()
+	if sm != null: sm.unlock_achievement("ACH_TRAVEL_FAR_ACCUM")
 
 func _on_reset_achievements_btn_pressed() -> void:
-	_get_steam_manager().clear_achievement("ACH_WIN_ONE_GAME")
-	_get_steam_manager().clear_achievement("ACH_TRAVEL_FAR_ACCUM")
+	var sm = _get_steam_manager()
+	if sm != null:
+		sm.clear_achievement("ACH_WIN_ONE_GAME")
+		sm.clear_achievement("ACH_TRAVEL_FAR_ACCUM")
 	_log("Cleared demo achievements.")
 
 # --- STATS ---
 
 func _on_add_kill_btn_pressed() -> void:
 	kills_count += 1
-	_get_steam_manager().set_stat_int("stat_kills", kills_count)
+	var sm = _get_steam_manager()
+	if sm != null: sm.set_stat_int("stat_kills", kills_count)
 
 func _on_add_score_btn_pressed() -> void:
 	score_count += 500
-	_get_steam_manager().set_stat_int("stat_score", score_count)
+	var sm = _get_steam_manager()
+	if sm != null: sm.set_stat_int("stat_score", score_count)
 
 # --- CLOUD SAVE ---
 
@@ -78,38 +84,46 @@ func _on_save_cloud_btn_pressed() -> void:
 		payload = '{"level": 5, "gold": 1250, "checkpoint": "Dungeon_03"}'
 		cloud_text_input.text = payload
 	
-	_get_steam_manager().save_cloud_file("user_save.json", payload)
+	var sm = _get_steam_manager()
+	if sm != null: sm.save_cloud_file("user_save.json", payload)
 
 func _on_load_cloud_btn_pressed() -> void:
-	var data = _get_steam_manager().load_cloud_file("user_save.json")
-	if data.is_empty():
-		_log("Cloud save file 'user_save.json' not found or empty.")
-	else:
-		cloud_text_input.text = data
-		_log("Loaded Cloud Save Data: " + data)
+	var sm = _get_steam_manager()
+	if sm != null:
+		var data = sm.load_cloud_file("user_save.json")
+		if data.is_empty():
+			_log("Cloud save file 'user_save.json' not found or empty.")
+		else:
+			cloud_text_input.text = data
+			_log("Loaded Cloud Save Data: " + data)
 
 # --- RICH PRESENCE ---
 
 func _on_presence_menu_pressed() -> void:
-	_get_steam_manager().set_status_presence("In Main Menu")
+	var sm = _get_steam_manager()
+	if sm != null: sm.set_status_presence("In Main Menu")
 	_log("Rich Presence updated: 'In Main Menu'")
 
 func _on_presence_dungeon_pressed() -> void:
-	_get_steam_manager().set_status_presence("Exploring Level 4 - Dark Cave")
+	var sm = _get_steam_manager()
+	if sm != null: sm.set_status_presence("Exploring Level 4 - Dark Cave")
 	_log("Rich Presence updated: 'Exploring Level 4'")
 
 func _on_presence_boss_pressed() -> void:
-	_get_steam_manager().set_status_presence("Fighting Final Boss! (Health: 100%)")
+	var sm = _get_steam_manager()
+	if sm != null: sm.set_status_presence("Fighting Final Boss! (Health: 100%)")
 	_log("Rich Presence updated: 'Fighting Final Boss!'")
 
 # --- OVERLAY ---
 
 func _on_open_friends_pressed() -> void:
-	_get_steam_manager().open_overlay("Friends")
+	var sm = _get_steam_manager()
+	if sm != null: sm.open_overlay("Friends")
 	_log("Requested Steam Overlay: Friends")
 
 func _on_open_store_pressed() -> void:
-	_get_steam_manager().open_overlay_url("https://store.steampowered.com/app/480")
+	var sm = _get_steam_manager()
+	if sm != null: sm.open_overlay_url("https://store.steampowered.com/app/480")
 	_log("Requested Steam Overlay URL: Spacewar Store Page")
 
 # --- SIGNAL CALLBACKS ---

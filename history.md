@@ -25,6 +25,7 @@ All major release notes, summaries of accomplishments, features, and architectur
    - Header bar displaying live connection state (`ONLINE`, `MOCK MODE`), AppID `480` (Spacewar test ID), player persona name, and Steam ID.
    - Interactive testing panels for Achievements, Stats, Cloud Storage, and Rich Presence.
    - Real-time timestamped event log console displaying signals and API activity.
+   - **Defensive Null Guards**: Added safe instance checks (`if sm != null`) across all UI button press handlers in `demo_scene.gd` to guarantee bulletproof execution without runtime null reference errors.
 
 3. **Godot 4 Addon Packaging & Configuration (v1.0.0)**
    - `addons/steamworks_express/plugin.cfg`: Plugin metadata configured.
