@@ -1,0 +1,141 @@
+# ==============================================================================
+# SteamWorks Express - Interactive Demo Scene Controller
+# File: res://scenes/demo_scene.gd
+# Version: 1.0.0
+# Description: Visual UI tester for Achievements, Stats, Cloud Save, and Rich Presence.
+# ==============================================================================
+extends Control
+
+@onready var status_badge: Label = $MarginContainer/VBoxContainer/HeaderPanel/HBox/StatusBadge
+@onready var user_info_label: Label = $MarginContainer/VBoxContainer/HeaderPanel/HBox/UserInfoLabel
+@onready var stats_display_label: Label = $MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/StatsLabel
+@onready var cloud_text_input: LineEdit = $MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/CloudInput
+@onready var console_output: TextEdit = $MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox/ConsoleOutput
+
+var kills_count: int = 0
+var score_count: int = 0
+
+func _ready() -> void:
+	_log("Initializing SteamWorks Express v1.0.0 Demo Scene...")
+	
+	# Connect signals from SteamManager if available
+	if has_node("/root/SteamManager"):
+		var sm = get_node("/root/SteamManager")
+		sm.steam_initialized.connect(_on_steam_initialized)
+		sm.achievement_unlocked.connect(_on_achievement_unlocked)
+		sm.stat_updated.connect(_on_stat_updated)
+		sm.cloud_save_completed.connect(_on_cloud_save_completed)
+		
+		# Initial state update
+		_update_ui_state(sm.is_steam_initialized, sm.is_mock_mode, sm.persona_name, sm.steam_id)
+	else:
+		_log("[WARNING] SteamManager autoload not detected at /root/SteamManager.")
+		status_badge.text = "OFFLINE"
+		status_badge.add_theme_color_override("font_color", Color.CORAL)
+
+# --- UI HANDLERS ---
+
+func _update_ui_state(initialized: bool, mock: bool, persona: String, id_val: int) -> void:
+	if initialized:
+		status_badge.text = "ONLINE (AppID: 480)"
+		status_badge.add_theme_color_override("font_color", Color.MEDIUM_SPRING_GREEN)
+		user_info_label.text = "Player: %s (ID: %d)" % [persona, id_val]
+		_log("Connected to Steam API as %s" % persona)
+	else:
+		status_badge.text = "MOCK MODE (Offline)" if mock else "DISCONNECTED"
+		status_badge.add_theme_color_override("font_color", Color.ORANGE_RED)
+		user_info_label.text = "Player: %s (Simulated)" % persona
+		_log("Running in Mock Mode. Steam functions are simulated.")
+
+# --- ACHIEVEMENTS ---
+
+func _on_unlock_win_btn_pressed() -> void:
+	_get_steam_manager().unlock_achievement("ACH_WIN_ONE_GAME")
+
+func _on_unlock_travel_btn_pressed() -> void:
+	_get_steam_manager().unlock_achievement("ACH_TRAVEL_FAR_ACCUM")
+
+func _on_reset_achievements_btn_pressed() -> void:
+	_get_steam_manager().clear_achievement("ACH_WIN_ONE_GAME")
+	_get_steam_manager().clear_achievement("ACH_TRAVEL_FAR_ACCUM")
+	_log("Cleared demo achievements.")
+
+# --- STATS ---
+
+func _on_add_kill_btn_pressed() -> void:
+	kills_count += 1
+	_get_steam_manager().set_stat_int("stat_kills", kills_count)
+
+func _on_add_score_btn_pressed() -> void:
+	score_count += 500
+	_get_steam_manager().set_stat_int("stat_score", score_count)
+
+# --- CLOUD SAVE ---
+
+func _on_save_cloud_btn_pressed() -> void:
+	var payload = cloud_text_input.text
+	if payload.is_empty():
+		payload = '{"level": 5, "gold": 1250, "checkpoint": "Dungeon_03"}'
+		cloud_text_input.text = payload
+	
+	_get_steam_manager().save_cloud_file("user_save.json", payload)
+
+func _on_load_cloud_btn_pressed() -> void:
+	var data = _get_steam_manager().load_cloud_file("user_save.json")
+	if data.is_empty():
+		_log("Cloud save file 'user_save.json' not found or empty.")
+	else:
+		cloud_text_input.text = data
+		_log("Loaded Cloud Save Data: " + data)
+
+# --- RICH PRESENCE ---
+
+func _on_presence_menu_pressed() -> void:
+	_get_steam_manager().set_status_presence("In Main Menu")
+	_log("Rich Presence updated: 'In Main Menu'")
+
+func _on_presence_dungeon_pressed() -> void:
+	_get_steam_manager().set_status_presence("Exploring Level 4 - Dark Cave")
+	_log("Rich Presence updated: 'Exploring Level 4'")
+
+func _on_presence_boss_pressed() -> void:
+	_get_steam_manager().set_status_presence("Fighting Final Boss! (Health: 100%)")
+	_log("Rich Presence updated: 'Fighting Final Boss!'")
+
+# --- OVERLAY ---
+
+func _on_open_friends_pressed() -> void:
+	_get_steam_manager().open_overlay("Friends")
+	_log("Requested Steam Overlay: Friends")
+
+func _on_open_store_pressed() -> void:
+	_get_steam_manager().open_overlay_url("https://store.steampowered.com/app/480")
+	_log("Requested Steam Overlay URL: Spacewar Store Page")
+
+# --- SIGNAL CALLBACKS ---
+
+func _on_steam_initialized(success: bool, persona: String) -> void:
+	var sm = _get_steam_manager()
+	_update_ui_state(success, sm.is_mock_mode, persona, sm.steam_id)
+
+func _on_achievement_unlocked(ach_name: String) -> void:
+	_log("🏆 Signal Received: Achievement Unlocked -> " + ach_name)
+
+func _on_stat_updated(stat_name: String, new_val: int) -> void:
+	_log("📊 Signal Received: Stat Updated -> %s = %d" % [stat_name, new_val])
+	stats_display_label.text = "Kills: %d  |  Score: %d" % [kills_count, score_count]
+
+func _on_cloud_save_completed(file_name: String, success: bool) -> void:
+	_log("☁️ Signal Received: Cloud Save '%s' -> %s" % [file_name, "OK" if success else "ERROR"])
+
+# --- HELPERS ---
+
+func _get_steam_manager() -> Node:
+	if has_node("/root/SteamManager"):
+		return get_node("/root/SteamManager")
+	return null
+
+func _log(message: String) -> void:
+	var timestamp = Time.get_time_string_from_system()
+	console_output.text += "[%s] %s\n" % [timestamp, message]
+	console_output.scroll_vertical = console_output.get_line_count()
