@@ -1,23 +1,37 @@
 <h1>⚡ SteamWorks Express (Community Edition v1.0.0)</h1>
-<p><strong>Ultra-lightweight, zero-config GDScript wrapper for Steamworks in Godot 4.</strong><br>
-Add Steam Achievements, Stats, Cloud Save, and Rich Presence to your Godot 4 game in under 60 seconds &mdash; 100% Free and Open-Source.</p>
+<p><strong>The ultra-lightweight, zero-config GDScript wrapper for Steamworks in Godot 4 (Tested on Godot 4.4, 4.5, 4.6, 4.7+).</strong><br>
+Add Steam Achievements, Stats, Cloud Saves, and Rich Presence to your Godot 4 game in under 60 seconds &mdash; <strong>100% Free &amp; Open-Source (MIT)</strong>.</p>
+
+<p>
+  🌟 <strong>Official GitHub Repository</strong>: <a href="https://github.com/Ehplodor/steamworks-express-community" target="_blank">github.com/Ehplodor/steamworks-express-community</a><br>
+  ⭐ <em>If you find this asset helpful, consider starring the repo on GitHub to support the project!</em>
+</p>
+
 <ul>
-  <li>📜 <strong>Version History</strong>: Included in package (<code>history.md</code>)</li>
+  <li>📜 <strong>Source Code &amp; Issues</strong>: <a href="https://github.com/Ehplodor/steamworks-express-community" target="_blank">Browse on GitHub</a></li>
   <li>🛠️ <strong>Developer Integration Guide</strong>: Included in package (<code>advice2dev.md</code>)</li>
-  <li>🤖 <strong>AI Agents Protocol</strong>: Included in package (<code>AGENTS.md</code>)</li>
+  <li>🤖 <strong>AI Agents Protocol</strong>: Included in package (<code>AGENTS.md</code>) for Cursor, Antigravity, Claude &amp; Gemini</li>
+  <li>📜 <strong>Version History</strong>: Included in package (<code>history.md</code>)</li>
 </ul>
+
 <hr>
+
 <h2>🚀 Integration in 60 Seconds</h2>
+
 <h3>Step 1: Copy to your Project</h3>
 <p>Copy the <code>addons/steamworks_express</code> folder into your Godot project's <code>res://addons/</code> directory.</p>
+
 <h3>Step 2: Enable Autoload</h3>
 <ol>
   <li>Open <strong>Project Settings</strong> → <strong>Plugins</strong>.</li>
   <li>Enable <strong>SteamWorks Express</strong>.</li>
-  <li><em>Done!</em> The <code>SteamManager</code> singleton is automatically registered at <code>/root/SteamManager</code>.</li>
+  <li><em>Done!</em> The <code>SteamManager</code> singleton is automatically registered globally at <code>/root/SteamManager</code>.</li>
 </ol>
+
 <hr>
+
 <h2>⚡ Quickstart Code Example</h2>
+
 <pre><code>extends Node2D
 
 func _ready() -&gt; void:
@@ -34,18 +48,47 @@ func _on_player_won_game() -&gt; void:
     # 3. Unlock Achievement
     SteamManager.unlock_achievement("ACH_WIN_ONE_GAME")
     
-    # 4. Update Stat & Save to Cloud
+    # 4. Update Stat &amp; Save to Cloud
     SteamManager.set_stat_int("stat_kills", 42)
     SteamManager.save_cloud_file("user_save.json", '{"level": 3, "gold": 500}')
 </code></pre>
+
 <hr>
+
 <h2>🛡️ Fail-Safe Mock / Offline Mode</h2>
 <p>When running in the Godot Editor without GodotSteam binaries loaded or with Steam closed:</p>
 <ul>
-  <li><code>SteamManager</code> <strong>will not crash your game</strong>.</li>
+  <li><code>SteamManager</code> <strong>will never crash your game</strong>.</li>
   <li>Automatically switches to <strong>Mock / Offline Mode</strong>.</li>
-  <li>Simulates unlocking achievements, setting stats, saving cloud files, and logging event warnings cleanly.</li>
+  <li>Simulates unlocking achievements, setting stats, saving cloud files, and logs event warnings cleanly.</li>
 </ul>
+
 <hr>
-<h2>📦 Looking for Multiplayer & Lobbies?</h2>
-<p>Check out the upcoming <strong>SteamWorks Express PRO</strong> featuring Steam P2P Networking, Lobbies, Matchmaking, Voice Chat, and plug-and-play UI widgets!</p>
+
+<h2>🌐 Community &amp; Contributing</h2>
+<p>SteamWorks Express Community is built for and by indie developers. You can contribute, submit feature requests, and report issues directly on our GitHub:</p>
+<ul>
+  <li>💬 <strong>Bug Reports &amp; Feature Ideas</strong>: <a href="https://github.com/Ehplodor/steamworks-express-community/issues" target="_blank">GitHub Issues</a></li>
+  <li>🗺️ <strong>Public Roadmap</strong>: <a href="https://github.com/Ehplodor/steamworks-express-community/blob/v1/roadmap.md" target="_blank">View Roadmap</a> (Leaderboards, Steam Input &amp; Workshop support upcoming)</li>
+</ul>
+
+<hr>
+
+<h2>🚀 Looking for Multiplayer &amp; Steam Lobbies?</h2>
+<p>Check out the upcoming <strong>SteamWorks Express PRO</strong> featuring:</p>
+<ul>
+  <li>🌐 <strong>P2P Multiplayer &amp; Steam Sockets (SDR)</strong>: Low-latency peer-to-peer networking without dedicated server costs.</li>
+  <li>👥 <strong>Steam Lobbies &amp; Matchmaking</strong>: Lobby creation, custom filters, and Steam overlay friend invitations.</li>
+  <li>🎙️ <strong>Steam Voice Chat</strong>: Built-in compressed spatialized audio communication.</li>
+  <li>🎨 <strong>Drop-in UI Components</strong>: Animated achievement popups, leaderboard scoreboards, and server browser UI.</li>
+</ul>
+
+<hr>
+
+<h2>🛠️ Need Custom 48h Steam Integration?</h2>
+<p>Need hands-on help setting up your Steamworks Partner dashboard, achievements, leaderboard pipelines, or cloud save directly in your game's codebase?</p>
+<blockquote>
+  <p>📧 <strong>Custom 48h Steam Integration Service</strong><br>
+  Turnkey, professional integration into your Godot 4 project with zero hassle.<br>
+  <em>Reach out via the GitHub Discussions or post a comment below!</em></p>
+</blockquote>
