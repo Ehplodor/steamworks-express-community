@@ -9,7 +9,7 @@ All major release notes, summaries of accomplishments, features, and architectur
 ### 🎯 Overview & Objectives Achieved
 - **Product**: SteamWorks Express for Godot 4 (Ultra-lightweight GDScript Steamworks wrapper & starter kit).
 - **Architecture**: Standalone GDScript 2.0 implementation (< 500 LOC total across core scripts).
-- **Target Compatibility**: Godot 4.x (Forward+, Mobile, Compatibility renderers).
+- **Target Compatibility**: Godot 4.x (Tested & optimized for modern releases including Godot 4.4, 4.5, 4.6, 4.7+ across Forward+, Mobile, and Compatibility renderers).
 
 ### 🛠️ Key Technical Accomplishments
 1. **Autoload Singleton (`SteamManager.gd` - v1.0.0)**

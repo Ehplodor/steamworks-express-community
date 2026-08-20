@@ -36,7 +36,7 @@ Welcome to the public roadmap for **SteamWorks Express (Community Edition)**! Th
   - `SteamManager.get_top_scores(leaderboard_name, count)` : Retrieve global top rankings.
   - `SteamManager.get_friend_scores(leaderboard_name)` : Filter rankings to show only friends.
 - [ ] **Signal Callbacks for Leaderboards** : `leaderboard_score_uploaded`, `leaderboard_scores_received`.
-- [ ] **Godot 4.3 & 4.4 Compatibility Validation** : Continuous testing with latest GodotSteam GDExtensions.
+- [ ] **Continuous Modern Godot 4.x Compatibility (4.4, 4.5, 4.6, 4.7+)** : Active validation across the latest engine enhancements (HDR rendering, revamped audio bus, Jolt Physics, new editor themes) and latest GodotSteam GDExtensions.
 
 ---
 

@@ -1,11 +1,11 @@
 # ⚡ SteamWorks Express (Community Edition v1.0.0)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Godot 4.x](https://img.shields.io/badge/Godot-4.x-blue.svg)](https://godotengine.org/)
+[![Godot 4.x Compatible](https://img.shields.io/badge/Godot-4.4%20%7C%204.5%20%7C%204.6%20%7C%204.7%2B-478cbf.svg)](https://godotengine.org/releases/)
 [![Itch.io](https://img.shields.io/badge/Itch.io-Download%20Free-fa5c5c.svg)](https://ehplodor.itch.io/steamworks-express-for-godot-4)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Community%20Repo-181717.svg)](https://github.com/Ehplodor/steamworks-express-community)
 
-> **Ultra-lightweight, zero-config GDScript wrapper for Steamworks in Godot 4.**  
+> **Ultra-lightweight, zero-config GDScript wrapper for Steamworks in Godot 4 (Tested on Godot 4.4, 4.5, 4.6, 4.7+).**  
 > Add Steam Achievements, Stats, Cloud Save, and Rich Presence to your Godot 4 game in under 60 seconds — 100% Free and Open-Source.  
 > 
 > 🎮 **Download Free on Itch.io**: [ehplodor.itch.io/steamworks-express-for-godot-4](https://ehplodor.itch.io/steamworks-express-for-godot-4)  
