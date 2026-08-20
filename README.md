@@ -4,7 +4,8 @@
 > Add Steam Achievements, Stats, Cloud Save, and Rich Presence to your Godot 4 game in under 60 seconds — without complex C++ compilation or messy boilerplates.  
 > 📜 **Version History**: Included in package (`history.md`)  
 > 🛠️ **Developer Integration Guide**: Included in package (`advice2dev.md`)  
-> 🤖 **AI Agents Protocol**: Included in package (`AGENTS.md`)
+> 🤖 **AI Agents Protocol**: Included in package (`AGENTS.md`)  
+> 📝 **Personal Notebook & Roadmap**: See [`notesperso.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/notesperso.md)
 
 ---
 
