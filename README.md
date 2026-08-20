@@ -9,7 +9,6 @@
 > Add Steam Achievements, Stats, Cloud Save, and Rich Presence to your Godot 4 game in under 60 seconds — 100% Free and Open-Source.  
 > 
 > 🎮 **Download Free on Itch.io**: [ehplodor.itch.io/steamworks-express-for-godot-4](https://ehplodor.itch.io/steamworks-express-for-godot-4)  
-> 📜 **Version History**: [`history.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/history.md)  
 > 🛠️ **Developer Integration Guide**: [`advice2dev.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/advice2dev.md)  
 > 🤖 **AI Agents Protocol**: [`AGENTS.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/AGENTS.md)  
 
