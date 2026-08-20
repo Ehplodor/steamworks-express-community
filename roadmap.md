@@ -1,179 +1,69 @@
-# 🗺️ Master Plan & Vision Long-Terme : De Wrapper Steam à l'Écosystème Indé Ultime
+# 🗺️ SteamWorks Express (Community Edition) — Public Roadmap
 
-> **Projet** : SteamWorks Express ➔ **Express Game Engine Suite**  
-> **Horizon Temporel** : 2026 – 2030 (Plan Stratégique à 5 Ans)  
-> **Nature du Document** : *Confidentiel / Vision Fondateur & Stratégie d'Entreprise*  
-> **Statut** : Document Maître  
+Welcome to the public roadmap for **SteamWorks Express (Community Edition)**! This document tracks released milestones, features currently in development, and future community enhancements for Godot 4.
 
 ---
 
-## 🧭 L'Étoile du Berger (The North Star)
+## 🌟 Releases & Milestones
 
-> **Ne pas être un simple plugin de plus, mais devenir l'infrastructure logicielle et le partenaire technique incontournable de tout développeur qui commercialise un jeu indépendant sur Godot 4 et au-delà.**
-
-L'industrie du jeu vidéo indépendant souffre d'une fracture majeure : **les créateurs savent concevoir des jeux artistiques et amusants, mais butent violemment sur la plomberie commerciale et technique** (SDKs plateformes, cross-play, conformité consoles, serveurs multijoueurs, LiveOps et algorithmes de visibilité).
-
-Nous allons combler ce gouffre étape par étape, en construisant une marque de confiance d'abord gratuite, puis lucrative, puis systémique.
-
----
-
-## 🌌 La Matrice d'Évolution : Les 4 Horizons
-
-```mermaid
-timeline
-    title La Trajectoire 2026 - 2030 : Du Wrapper au Studio-Éditeur
-    section Horizon 1 : 2026
-        Lancement v1 Free : Acquisition massive & Notoriété
-        v2.0 PRO : Multijoueur P2P & UI Kit ($39)
-        Missions B2B : Intégrations & Audits Steam Deck
-    section Horizon 2 : 2027
-        Unified Express SDK : Steam + Epic (EOS) + GOG + Consoles
-        GDExtension C++ Native : Performance & Zéro-Compil
-        Express Cloud : Save Encryption & Anti-Cheat
-    section Horizon 3 : 2028
-        Express LiveOps SaaS : Analytics, Remote Config, A/B Testing
-        Matchmaking Cloud : Relais serveurs dédiés & Tournois
-        Abonnement Studio Pro : $29-$99/mois/jeu
-    section Horizon 4 : 2029-2030
-        Publishing-as-a-Service : Portage consoles & Co-production
-        Tech-Driven Publishing : Détection des pépites via Deal-flow
-        Proprietary Games : Jeux internes propulsés par notre stack
+```
+[v1.0.0 ✅ Stable] ────▶ [v1.1.0 ⏳ Leaderboards] ────▶ [v1.2.0 🔮 Steam Input] ────▶ [v1.3.0 📦 Workshop]
 ```
 
 ---
 
-## 📍 Horizon 1 (Mois 1 à 6) : Le Monopole d'Usage Godot 4 & Steam
+### ✅ Version 1.0.0 (Current Stable Release)
 
-### 🎯 Objectif : Devenir le standard absolu de Steam sur Godot 4.
-Quand un développeur ouvre un projet Godot et tape "Steam", `SteamWorks Express` doit être la seule réponse évidente.
+*Initial open-source release providing a zero-crash, 1-line GDScript wrapper around Steamworks.*
 
-### Piliers d'Action :
-1. **v1.0.0 Free (Lead Magnet Viral)** :
-   - Publication sur Godot Asset Library, GitHub, Itch.io.
-   - Standardisation du protocole [`AGENTS.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/AGENTS.md) (les IAs écrivent nativement du code pour notre wrapper).
-   - Objectif : **1 000+ développeurs actifs, 500+ étoiles GitHub**.
-
-2. **v2.0.0 PRO (Commercialisation Asset $39.99)** :
-   - **`SteamMultiplayerPeer` natif** : Le multijoueur P2P SteamSockets clé en main (résout le plus gros cauchemar technique des devs Godot).
-   - **Lobby Manager & UI Kit animé** : Matchmaking, invitations overlay, toasts de succès.
-   - Objectif : **1 500 € à 3 000 € / mois de revenus passifs**.
-
-3. **Prestations de Services B2B (Validation du Marché)** :
-   - Missions d'intégration d'urgence avant sortie Steam (500 € – 1 500 € / mission).
-   - Audit de conformité Steam Deck Verified.
-   - Objectif : **Générer du cash-flow immédiat et recueillir les vrais besoins des studios**.
+- [x] **Autoload Singleton (`SteamManager`)** : Global 1-line API accessible anywhere in GDScript.
+- [x] **Fail-Safe Mock / Offline Mode** : Prevents game crashes if Steam is offline or GodotSteam binaries are missing during local development.
+- [x] **Achievements Management** : `unlock_achievement()`, `clear_achievement()`, `is_achievement_unlocked()`.
+- [x] **Player Statistics** : `set_stat_int()`, `get_stat_int()`, `store_stats()`.
+- [x] **Steam Cloud Save (Remote Storage)** : `save_cloud_file()`, `load_cloud_file()`, `cloud_file_exists()`, `delete_cloud_file()`.
+- [x] **Rich Presence & Steam Overlay** : `set_status_presence()`, `set_rich_presence()`, `open_overlay()`, `open_overlay_url()`.
+- [x] **AI Agents Protocol (`AGENTS.md`)** : Standardized coding protocol for Cursor, Antigravity, Gemini, and Claude.
+- [x] **Interactive Demo Scene** : `res://scenes/demo_scene.tscn` with real-time signal logging console.
 
 ---
 
-## 🌐 Horizon 2 (Mois 6 à 18) : L'Écosystème Cross-Plateforme ("Unified Online SDK")
+### ⏳ Version 1.1.0 (In Development)
 
-### 🎯 Objectif : Sortir du carcan Steam et unifier toutes les plateformes de distribution.
-Les développeurs qui réussissent ne sortent pas uniquement sur Steam : ils sortent sur **Epic Games Store, GOG, Nintendo Switch, PlayStation 5 et Xbox Series**.
+*Goal: Add seamless global leaderboards and online scoreboards.*
 
-### Produits Clés :
-1. **`Unified Express SDK` (L'API Universelle)** :
-   - Une seule ligne de code GDScript pour toutes les plateformes :
-     ```gdscript
-     # S'adapte automatiquement selon l'export (Steam, Epic Online Services, GOG, Switch)
-     ExpressOnline.unlock_achievement("ACH_WIN")
-     ExpressOnline.save_cloud("save.dat", data)
-     ExpressOnline.join_matchmaking()
-     ```
-2. **Support d'Epic Online Services (EOS) & Crossplay** :
-   - Permettre à un joueur Steam de jouer avec un joueur Epic Games Store ou Console sans changer de serveur.
-3. **Packaging GDExtension C++ / Rust Pré-compilé** :
-   - Offrir un module binaire ultra-rapide, sans aucune configuration manuelle de DLLs, 100% plug & play pour PC/Mac/Linux/Steam Deck/Consoles.
-4. **Modèle Économique Horizon 2** :
-   - Licence "Studio Multi-Plateforme" : **99 $ – 199 $** (paiement unique ou bundle).
-   - Contrats de portage console avec des éditeurs indés (3 000 € – 8 000 € par portage).
+- [ ] **Steam Leaderboards API** :
+  - `SteamManager.upload_score(leaderboard_name, score)` : Upload high scores with keep-best or force-update policies.
+  - `SteamManager.get_top_scores(leaderboard_name, count)` : Retrieve global top rankings.
+  - `SteamManager.get_friend_scores(leaderboard_name)` : Filter rankings to show only friends.
+- [ ] **Signal Callbacks for Leaderboards** : `leaderboard_score_uploaded`, `leaderboard_scores_received`.
+- [ ] **Godot 4.3 & 4.4 Compatibility Validation** : Continuous testing with latest GodotSteam GDExtensions.
 
 ---
 
-## ☁️ Horizon 3 (Mois 18 à 36) : Express LiveOps & SaaS pour Jeux Vidéo
+### 🔮 Version 1.2.0 (Planned)
 
-### 🎯 Objectif : Récurrence & Scalabilité (MRR - Monthly Recurring Revenue).
-Les assets vendus à l'acte ont un plafond. La véritable valorisation d'entreprise repose sur le **SaaS (Software-as-a-Service)**.
+*Goal: Enhanced controller support and player profile utilities.*
 
-### Produits SaaS :
-```
-┌─────────────────────────────────────────────────────────────┐
-│                 EXPRESS LIVEOPS CLOUD                       │
-├──────────────────────────────┬──────────────────────────────┤
-│ 📊 Telemetry & Analytics     │ ⚙️ Remote Config & A/B Test  │
-│ - Taux de rétention D1/D7    │ - Ajuster l'équilibrage      │
-│ - Heatmaps de mort / crashs  │   sans réexporter de build   │
-│ - Métriques de completion    │ - Événements saisonniers     │
-├──────────────────────────────┼──────────────────────────────┤
-│ 🛡️ Anti-Cheat & Chiffrement  │ 🌐 Serveurs Dédiés Cloud     │
-│ - Chiffrement Cloud Save AES │ - Matchmaking compétitif     │
-│ - Détection memory hack      │ - Orchestration de serveurs  │
-└──────────────────────────────┴──────────────────────────────┘
-```
-
-### Modèle Économique Horizon 3 :
-* **Plan Indie (Gratuit jusqu'à 1 000 MAU)** : Adoption massive.
-* **Plan Pro ($29 / mois / jeu)** : Analytics avancées, Remote Config, Sauvegardes chiffrées.
-* **Plan Studio ($99 à $299 / mois)** : Serveurs dédiés, support SLA 24/7, multi-sièges.
-* **Potentiel MRR** : 100 studios abonnés = **~5 000 € à 10 000 € / mois récurrents**.
+- [ ] **Steam Input & Controller Glyphs** :
+  - Automatic detection of connected gamepad type (Xbox, PlayStation DualSense, Nintendo Switch Pro, Steam Deck).
+  - Helper functions to load controller button glyphs directly into Godot UI.
+- [ ] **Steam Friends Helpers** :
+  - `SteamManager.get_friends_list()` : Retrieve Steam friends list with online/in-game status.
 
 ---
 
-## 👑 Horizon 4 (Année 3 à 5) : Le Modèle "Tech-Driven Publishing" (Édition Hybride)
+### 📦 Version 1.3.0 (Future Outlook)
 
-### 🎯 Objectif : Transformer l'infrastructure en empire de production et d'édition.
+*Goal: User-Generated Content (UGC) and community creations.*
 
-### Pourquoi nous aurons un avantage déloyal (Unfair Advantage) :
-1. **Le Deal-Flow Propriétaire** :
-   - En fournissant l'infrastructure à des milliers de jeux Godot, nous savons **exactement** quels jeux ont la meilleure rétention, les meilleures mécaniques et la communauté la plus engagée bien avant qu'ils ne sortent.
-2. **L'Usine Technique Prête à l'Emploi** :
-   - Nous pouvons signer des jeux à fort potentiel et leur fournir en 1 semaine : Multijoueur Steam/EOS, portage Switch/PS5, certification Steam Deck, QA, et marketing algorithmique.
-3. **Le Modèle de Partage de Revenus (Rev-Share)** :
-   - Au lieu de vendre des services à 1 000 €, nous co-éditons des pépites contre **15% à 30% des revenus bruts** du jeu.
-   - Un seul jeu indé à succès (ex: 50 000 ventes à 15 € = 750 000 €) rapporte **110 000 € à 225 000 €**.
+- [ ] **Steam Workshop Basic Integration** :
+  - `SteamManager.query_workshop_items()` : Search and list community mods/maps.
+  - `SteamManager.download_workshop_item(item_id)` : Direct download to game user directory.
 
 ---
 
-## 💰 Projection Financière & Métriques Clés (5 Ans)
+## 💡 Suggest a Feature or Report a Bug
 
-| Étape | Horizon | Source Principale de Revenus | Revenu Mensuel Ciblé | Valorisation Entreprise |
-| :--- | :---: | :--- | :---: | :---: |
-| **Phase 1** | H1 (2026) | v2 PRO ($39) + Services B2B locaux | **2 000 € – 5 000 €** | Bootstrapped (~30k€) |
-| **Phase 2** | H2 (2027) | Bundles Multi-Platformes + Portages Consoles | **8 000 € – 15 000 €** | **150 000 € – 300 000 €** |
-| **Phase 3** | H3 (2028) | SaaS LiveOps (MRR) + Licences Studio | **20 000 € – 45 000 €** | **1,5 M€ – 3 M€** (Multiple SaaS x6) |
-| **Phase 4** | H4 (2029+) | Édition Hybride + Rev-Share Catalogue | **50 000 € – 150 000 €+** | **5 M€ – 15 M€+** |
-
----
-
-## 🛡️ Les 3 Garde-Fous pour Rester Réaliste (Reality Check)
-
-Pour que cette ambition ne devienne pas une illusion, 3 règles d'or absolues doivent guider chaque décision :
-
-### 1. Règle du Séquençage Strict (Ne pas sauter d'étape)
-> **On ne commence pas l'Horizon 2 tant que l'Horizon 1 n'est pas un succès d'usage incontestable.**  
-Si v1.0.0 n'a pas 500 utilisateurs actifs et que la v2.0 PRO ne génère pas ses premières ventes, il est interdit de coder EOS ou du SaaS. L'excellence sur un micro-problème (Steam sur Godot 4) est la fondation de tout l'édifice.
-
-### 2. Financement par le Client (Zéro Dette / Bootstrapping)
-> Chaque nouvel étage est financé par les bénéfices de l'étage précédent. Les prestations de services B2B de l'Horizon 1 financent le développement de l'Horizon 2.
-
-### 3. Obsession de l'Expérience Développeur (DX)
-> Si un système met plus de 60 secondes à être intégré, c'est un échec. La force de la marque "Express" est la simplicité radicale face à des technologies complexes.
-
----
-
-## 🏁 Feuille de Route Opérationnelle Immédiate (90 Jours)
-
-```
-[Mois 1 : Lancement v1.0 Free] ➔ [Mois 2 : Traction & B2B] ➔ [Mois 3 : Release v2.0 PRO]
-```
-
-1. **Semaine 1 - 2** :
-   - [ ] Publier le repo public GitHub avec badge, doc illustrée et protocole [`AGENTS.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/AGENTS.md).
-   - [ ] Soumettre à la **Godot Asset Library**.
-   - [ ] Lancer la page Itch.io en "Prix libre / Gratuit".
-2. **Semaine 3 - 6** :
-   - [ ] Partager une vidéo démo / GIF percutant sur Twitter (`#godotengine`, `#gamedev`), Reddit (`r/godot`), et Discord Godot francophone/anglophone.
-   - [ ] Intégrer les retours des 50 premiers utilisateurs.
-   - [ ] Prendre 1 à 2 missions pilotes d'intégration pour tester notre offre de service.
-3. **Semaine 7 - 12** :
-   - [ ] Finaliser l'architecture multijoueur `SteamMultiplayerPeer` pour la **v2.0 PRO**.
-   - [ ] Lancer la précommande / sortie de la v2.0 PRO à **39.99 $**.
+We welcome community feedback! If you have ideas for new features or encounter any issues:
+- Open a discussion or report an issue on the [GitHub Repository Issues](https://github.com/Ehplodor/steamworks-express-community/issues).
+- Download the latest builds directly on [Itch.io](https://ehplodor.itch.io/steamworks-express-for-godot-4).
