@@ -1,6 +1,6 @@
 # 🛠️ Guide d'Intégration Concrète & Manuel Développeur (Advice2Dev)
 
-> **SteamWorks Express for Godot 4 (v1.0.0)**  
+> **SteamWorks Express for Godot 4 (v1.0.1)**  
 > Ce manuel fournit un guide pas-à-pas exhaustif pour intégrer, configurer, tester et publier un jeu Godot 4 avec Steamworks.
 
 ---
@@ -116,10 +116,17 @@ func load_player_data() -> Dictionary:
 		return {}
 		
 	var json_payload: String = SteamManager.load_cloud_file(SAVE_PATH)
+	if json_payload.is_empty():
+		return {}
+	
 	var json = JSON.new()
 	if json.parse(json_payload) == OK:
 		return json.data
 	return {}
+
+## Supprimer une sauvegarde Cloud
+func delete_player_save() -> bool:
+	return SteamManager.delete_cloud_file(SAVE_PATH)
 ```
 
 ### 3.3 Rich Presence Dynamique (Statut dans la liste d'amis Steam)
@@ -162,7 +169,7 @@ func _on_open_store_pressed() -> void:
 ## 📚 4. Référence Complète de l'API & Signaux
 
 ### 4.1 Variables du Singleton `SteamManager`
-- `VERSION` (`String`) : Version du wrapper (`"1.0.0"`).
+- `VERSION` (`String`) : Version du wrapper (`"1.0.1"`).
 - `is_steam_initialized` (`bool`) : `true` si connecté à l'API Steam.
 - `is_mock_mode` (`bool`) : `true` si en mode simulation hors-ligne.
 - `app_id` (`int`) : AppID Steam configuré (défaut : `480`).
@@ -279,4 +286,3 @@ Voici des exemples de prompts que vous pouvez copier-coller directement à votre
 
 #### Prompt 3 : Automatiser le Cloud Save
 > *"Consulte `AGENTS.md`. Modifie mon script `SaveManager.gd` pour sauvegarder automatiquement le dictionnaire `player_data` au format JSON dans le Steam Cloud avec `SteamManager.save_cloud_file("save.json", content)`."*
-

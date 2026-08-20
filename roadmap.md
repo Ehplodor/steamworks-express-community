@@ -7,15 +7,19 @@ Welcome to the public roadmap for **SteamWorks Express (Community Edition)**! Th
 ## 🌟 Releases & Milestones
 
 ```
-[v1.0.0 ✅ Stable] ────▶ [v1.1.0 ⏳ Leaderboards] ────▶ [v1.2.0 🔮 Steam Input] ────▶ [v1.3.0 📦 Workshop]
+[v1.0.0 Initial] ────▶ [v1.0.1 ✅ Stable] ────▶ [v1.1.0 ⏳ Leaderboards] ────▶ [v1.2.0 🔮 Steam Input] ────▶ [v1.3.0 📦 Workshop]
 ```
 
 ---
 
-### ✅ Version 1.0.0 (Current Stable Release)
+### ✅ Version 1.0.1 (Current Stable Release)
 
-*Initial open-source release providing a zero-crash, 1-line GDScript wrapper around Steamworks.*
+*Polish, hardening, frame performance optimization, and refined demo tester release.*
 
+- [x] **Zero Reflection Overhead** : Cached callback detection in `_process` for peak frame performance (60–240 FPS).
+- [x] **Lifecycle Auto-Flush on Exit** : `_notification()` hook to automatically flush stats and achievements (`store_stats()`) upon game exit.
+- [x] **Multi-Signature Signal Hardening** : Resilient connection across multiple GodotSteam versions.
+- [x] **Enhanced Dark UI Demo Tester** : Refined glassmorphic theme with rounded cards, status pill badge, live achievement state tracking, custom Rich Presence input, and console copy/clear utilities.
 - [x] **Autoload Singleton (`SteamManager`)** : Global 1-line API accessible anywhere in GDScript.
 - [x] **Fail-Safe Mock / Offline Mode** : Prevents game crashes if Steam is offline or GodotSteam binaries are missing during local development.
 - [x] **Achievements Management** : `unlock_achievement()`, `clear_achievement()`, `is_achievement_unlocked()`.
@@ -23,7 +27,6 @@ Welcome to the public roadmap for **SteamWorks Express (Community Edition)**! Th
 - [x] **Steam Cloud Save (Remote Storage)** : `save_cloud_file()`, `load_cloud_file()`, `cloud_file_exists()`, `delete_cloud_file()`.
 - [x] **Rich Presence & Steam Overlay** : `set_status_presence()`, `set_rich_presence()`, `open_overlay()`, `open_overlay_url()`.
 - [x] **AI Agents Protocol (`AGENTS.md`)** : Standardized coding protocol for Cursor, Antigravity, Gemini, and Claude.
-- [x] **Interactive Demo Scene** : `res://scenes/demo_scene.tscn` with real-time signal logging console.
 
 ---
 

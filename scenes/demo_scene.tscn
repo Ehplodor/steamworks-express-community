@@ -1,8 +1,75 @@
-[gd_scene format=3 uid="uid://bg661sqd0is3q"]
+[gd_scene load_steps=7 format=3 uid="uid://bg661sqd0is3q"]
 
 [ext_resource type="Script" uid="uid://cv8o1dldc56cf" path="res://scenes/demo_scene.gd" id="1_demoscene"]
 
-[node name="DemoScene" type="Control" unique_id=2046613340]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
+bg_color = Color(0.054902, 0.0705882, 0.0980392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.0862745, 0.109804, 0.145098, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.188235, 0.223529, 0.27451, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0705882, 0.160784, 0.12549, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.180392, 0.627451, 0.380392, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 16.0
+content_margin_top = 14.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+bg_color = Color(0.0823529, 0.101961, 0.133333, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.164706, 0.196078, 0.243137, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_console"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0431373, 0.054902, 0.0745098, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.145098, 0.176471, 0.223529, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DemoScene" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,184 +78,293 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_demoscene")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=563490903]
+[node name="BackgroundPanel" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_styles/panel = SubResource("StyleBoxFlat_bg")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1813816135]
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HeaderPanel"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="HeaderPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1846059536]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.94, 0.98, 1)
+theme_override_font_sizes/font_size = 17
+text = "⚡ SteamWorks Express v1.0.1 for Godot 4"
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/HeaderPanel" unique_id=1534956377]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox" unique_id=1118284632]
-layout_mode = 2
-text = "⚡ SteamWorks Express v1.0.0 for Godot 4"
-
-[node name="StatusBadge" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox" unique_id=1502670763]
+[node name="StatusBadge" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.3, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_badge")
 text = "CONNECTING..."
 horizontal_alignment = 1
 
-[node name="UserInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox" unique_id=1874993182]
+[node name="UserInfoLabel" type="Label" parent="MarginContainer/VBoxContainer/HeaderPanel/HBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.76, 0.85, 1)
+theme_override_font_sizes/font_size = 14
 text = "Player: Loading..."
 horizontal_alignment = 2
 
-[node name="MainBody" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1850763270]
+[node name="MainBody" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
-[node name="LeftColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody" unique_id=1383489146]
+[node name="LeftColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
-[node name="AchPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn" unique_id=1885921149]
+[node name="AchPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn"]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel" unique_id=768388024]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel"]
 layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox" unique_id=1321194140]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 14
 text = "🏆 Achievements Tester"
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox" unique_id=1341527127]
+[node name="AchStatusLabel" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.72, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+text = "Win Ach: 🔒 Locked  |  Travel Ach: 🔒 Locked"
 
-[node name="UnlockWinBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox" unique_id=1063739050]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox"]
 layout_mode = 2
-text = "Unlock Win Ach"
+theme_override_constants/separation = 8
 
-[node name="UnlockTravelBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox" unique_id=189968353]
+[node name="UnlockWinBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox"]
 layout_mode = 2
-text = "Unlock Travel Ach"
+size_flags_horizontal = 3
+text = "Unlock Win"
 
-[node name="ResetAchBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox" unique_id=642615388]
+[node name="UnlockTravelBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox"]
 layout_mode = 2
+size_flags_horizontal = 3
+text = "Unlock Travel"
+
+[node name="ResetAchBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Reset All"
 
-[node name="StatsPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn" unique_id=235144952]
+[node name="StatsPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn"]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel" unique_id=12546388]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel"]
 layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox" unique_id=2054541854]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.8, 0.95, 1)
+theme_override_font_sizes/font_size = 14
 text = "📊 Stats Tester"
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox" unique_id=1476662815]
+[node name="StatsLabel" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox"]
 layout_mode = 2
-
-[node name="AddKillBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox" unique_id=540084104]
-layout_mode = 2
-text = "+1 Kill"
-
-[node name="AddScoreBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox" unique_id=93549462]
-layout_mode = 2
-text = "+500 Score"
-
-[node name="StatsLabel" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox" unique_id=454515095]
-layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.72, 0.82, 1)
+theme_override_font_sizes/font_size = 12
 text = "Kills: 0  |  Score: 0"
 
-[node name="CloudPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn" unique_id=229991431]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox"]
 layout_mode = 2
+theme_override_constants/separation = 8
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel" unique_id=672664379]
+[node name="AddKillBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox"]
 layout_mode = 2
+size_flags_horizontal = 3
+text = "+1 Kill"
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox" unique_id=980560387]
+[node name="AddScoreBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox"]
 layout_mode = 2
-text = "☁️ Steam Cloud Save"
+size_flags_horizontal = 3
+text = "+500 Score"
 
-[node name="CloudInput" type="LineEdit" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox" unique_id=2060860393]
+[node name="RefreshStatsBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox"]
 layout_mode = 2
-placeholder_text = "Enter JSON save state..."
+size_flags_horizontal = 3
+text = "🔄 Refresh"
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox" unique_id=1343423348]
+[node name="CloudPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn"]
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="SaveCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox" unique_id=1018014269]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel"]
 layout_mode = 2
-text = "Save to Cloud"
+theme_override_constants/separation = 6
 
-[node name="LoadCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox" unique_id=216645586]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox"]
 layout_mode = 2
-text = "Load from Cloud"
+theme_override_colors/font_color = Color(0.45, 0.9, 0.65, 1)
+theme_override_font_sizes/font_size = 14
+text = "☁️ Steam Cloud Save (user_save.json)"
 
-[node name="PresencePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn" unique_id=264620770]
+[node name="CloudInput" type="LineEdit" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox"]
 layout_mode = 2
+placeholder_text = "Enter JSON save state (e.g. {\"level\": 5, \"gold\": 1250})..."
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel" unique_id=1841486604]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox"]
 layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox" unique_id=577856064]
+[node name="SaveCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox"]
 layout_mode = 2
-text = "💬 Rich Presence & Overlay"
+size_flags_horizontal = 3
+text = "Save"
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox" unique_id=1201205784]
+[node name="LoadCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox"]
 layout_mode = 2
+size_flags_horizontal = 3
+text = "Load"
 
-[node name="MenuPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox" unique_id=1082896363]
+[node name="CheckCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox"]
 layout_mode = 2
-text = "Status: Menu"
+size_flags_horizontal = 3
+text = "Exists?"
 
-[node name="DungeonPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox" unique_id=1304089073]
+[node name="DeleteCloudBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox"]
 layout_mode = 2
-text = "Status: Dungeon"
+size_flags_horizontal = 3
+text = "Delete"
 
-[node name="BossPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox" unique_id=996608377]
+[node name="PresencePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn"]
 layout_mode = 2
-text = "Status: Boss"
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="HBoxOverlay" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox" unique_id=1621261677]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel"]
 layout_mode = 2
+theme_override_constants/separation = 6
 
-[node name="FriendsOverlayBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay" unique_id=414683628]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.65, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "💬 Rich Presence & Steam Overlay"
+
+[node name="HBoxPresets" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MenuPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxPresets"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Menu"
+
+[node name="DungeonPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxPresets"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Dungeon"
+
+[node name="BossPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxPresets"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Boss Fight"
+
+[node name="HBoxCustom" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CustomPresenceInput" type="LineEdit" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxCustom"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Custom status text..."
+
+[node name="CustomPresenceBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxCustom"]
+layout_mode = 2
+text = "Set Status"
+
+[node name="HBoxOverlay" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="FriendsOverlayBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Overlay: Friends"
 
-[node name="StoreOverlayBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay" unique_id=560067115]
+[node name="AchOverlayBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay"]
 layout_mode = 2
+size_flags_horizontal = 3
+text = "Overlay: Achs"
+
+[node name="StoreOverlayBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Overlay: Store"
 
-[node name="RightColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody" unique_id=1582577869]
+[node name="RightColumn" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ConsolePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/RightColumn" unique_id=290735692]
+[node name="ConsolePanel" type="PanelContainer" parent="MarginContainer/VBoxContainer/MainBody/RightColumn"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel" unique_id=1431627239]
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox" unique_id=890353122]
+[node name="HeaderHBox" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox"]
 layout_mode = 2
-text = "📜 Event Log Console"
 
-[node name="ConsoleOutput" type="TextEdit" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox" unique_id=452621952]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox/HeaderHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.85, 0.88, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "📜 Real-Time Event Log Console"
+
+[node name="CopyConsoleBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox/HeaderHBox"]
+layout_mode = 2
+text = "📋 Copy"
+
+[node name="ClearConsoleBtn" type="Button" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox/HeaderHBox"]
+layout_mode = 2
+text = "🗑️ Clear"
+
+[node name="ConsoleOutput" type="TextEdit" parent="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.8, 0.88, 0.95, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_console")
 editable = false
 wrap_mode = 1
 
@@ -197,10 +373,17 @@ wrap_mode = 1
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/AchPanel/VBox/HBox/ResetAchBtn" to="." method="_on_reset_achievements_btn_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox/AddKillBtn" to="." method="_on_add_kill_btn_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox/AddScoreBtn" to="." method="_on_add_score_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/StatsPanel/VBox/HBox/RefreshStatsBtn" to="." method="_on_refresh_stats_btn_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox/SaveCloudBtn" to="." method="_on_save_cloud_btn_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox/LoadCloudBtn" to="." method="_on_load_cloud_btn_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox/MenuPresenceBtn" to="." method="_on_presence_menu_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox/DungeonPresenceBtn" to="." method="_on_presence_dungeon_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBox/BossPresenceBtn" to="." method="_on_presence_boss_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox/CheckCloudBtn" to="." method="_on_check_cloud_exists_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/CloudPanel/VBox/HBox/DeleteCloudBtn" to="." method="_on_delete_cloud_btn_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxPresets/MenuPresenceBtn" to="." method="_on_presence_menu_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxPresets/DungeonPresenceBtn" to="." method="_on_presence_dungeon_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxPresets/BossPresenceBtn" to="." method="_on_presence_boss_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxCustom/CustomPresenceBtn" to="." method="_on_set_custom_presence_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay/FriendsOverlayBtn" to="." method="_on_open_friends_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay/AchOverlayBtn" to="." method="_on_open_achievements_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/LeftColumn/PresencePanel/VBox/HBoxOverlay/StoreOverlayBtn" to="." method="_on_open_store_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox/HeaderHBox/CopyConsoleBtn" to="." method="_on_copy_console_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainBody/RightColumn/ConsolePanel/VBox/HeaderHBox/ClearConsoleBtn" to="." method="_on_clear_console_pressed"]

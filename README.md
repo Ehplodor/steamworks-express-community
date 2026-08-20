@@ -1,4 +1,4 @@
-# ⚡ SteamWorks Express (Community Edition v1.0.0)
+# ⚡ SteamWorks Express (Community Edition v1.0.1)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Godot 4.x Compatible](https://img.shields.io/badge/Godot-4.4%20%7C%204.5%20%7C%204.6%20%7C%204.7%2B-478cbf.svg)](https://godotengine.org/releases/)
@@ -59,6 +59,7 @@ func _on_player_won_game() -> void:
 | :--- | :--- |
 | `initialize_steam(app_id: int = -1) -> bool` | Re-initializes Steam API with optional custom AppID. |
 | `signal steam_initialized(success, persona_name)` | Emitted when Steam API connection is established or fails. |
+| `signal overlay_toggled(active: bool)` | Emitted when Steam in-game overlay is opened or closed. |
 | `get_steam_id() -> int` | Returns 64-bit Steam ID. |
 | `get_persona_name() -> String` | Returns player's Steam profile name. |
 
@@ -101,6 +102,16 @@ When running in the Godot Editor without GodotSteam binaries loaded or with Stea
 - `SteamManager` **will not crash your game**.
 - Automatically switches to **Mock / Offline Mode**.
 - Simulates unlocking achievements, setting stats, saving cloud files, and logging event warnings cleanly.
+
+---
+
+## 🚀 What's New in v1.0.1
+
+- ⚡ **Zero Reflection Overhead**: Cached callback detection eliminates `has_method` reflection checks every frame in `_process`.
+- 🛡️ **Lifecycle Auto-Flush**: Automatic `store_stats()` synchronization upon game exit (`NOTIFICATION_WM_CLOSE_REQUEST` and `NOTIFICATION_PREDELETE`).
+- 📡 **Multi-Signature Signal Safety**: Multi-version GodotSteam callback compatibility for overlay and stats received signals.
+- ☁️ **Hardened Cloud Storage**: Graceful handling of empty or missing cloud files and robust file existence/deletion methods.
+- 🎨 **Enhanced Dark UI Demo Scene**: Modern dark theme styling with rounded cards, dynamic status pill badge, and complete interactive controls for all APIs.
 
 ---
 

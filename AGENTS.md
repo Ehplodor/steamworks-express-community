@@ -1,6 +1,6 @@
 # 🤖 AGENTS.md - Instructions pour Agents IA (AI Coding Assistant Protocol)
 
-> **SteamWorks Express for Godot 4 (v1.0.0)**  
+> **SteamWorks Express for Godot 4 (v1.0.1)**  
 > Ce document définit le protocole opérationnel et les règles d'intégration pour les assistants IA (Antigravity, Gemini, Claude, Cursor) travaillant sur ou avec ce projet.
 
 ---
@@ -9,7 +9,8 @@
 
 - **Rôle** : Wrapper GDScript ultra-léger et autonome autour de l'API Steamworks pour Godot 4.
 - **Singleton Autoload Principal** : `SteamManager` (`res://addons/steamworks_express/steam_manager.gd`).
-- **Principe Clé** : `SteamManager` gère de manière autonome la détection de GodotSteam, le démarrage de l'API, la boucle de callbacks `Steam.run_callbacks()` et le **Mode Mock (Simulation)** en cas d'absence de Steam ou de GodotSteam.
+- **Principe Clé** : `SteamManager` gère de manière autonome la détection de GodotSteam, le démarrage de l'API, la boucle de callbacks `Steam.run_callbacks()` (avec mise en cache optimisée sans réflexion par frame) et le **Mode Mock (Simulation)** en cas d'absence de Steam ou de GodotSteam.
+- **Sécurité Cycle de Vie** : `SteamManager` intercepte automatiquement la fermeture de la fenêtre (`NOTIFICATION_WM_CLOSE_REQUEST`) pour synchroniser les succès et stats (`store_stats()`) avant l'arrêt du processus.
 
 ---
 
@@ -63,7 +64,7 @@ Lors de la rédaction ou modification du code GDScript du jeu de l'utilisateur, 
   ```gdscript
   var kills: int = SteamManager.get_stat_int("stat_kills")
   ```
-- **Forcer la synchronisation des stats avec les serveurs Steam** :
+- **Forcer la synchronisation manuelle des stats avec les serveurs Steam** :
   ```gdscript
   SteamManager.store_stats()
   ```
@@ -122,6 +123,7 @@ func _ready() -> void:
     SteamManager.achievement_unlocked.connect(_on_achievement_unlocked)
     SteamManager.stat_updated.connect(_on_stat_updated)
     SteamManager.cloud_save_completed.connect(_on_cloud_save_completed)
+    SteamManager.overlay_toggled.connect(_on_overlay_toggled)
 
 func _on_steam_initialized(success: bool, persona_name: String) -> void:
     print("Statut Steam : ", "Connecté sous " + persona_name if success else "Mode Hors-ligne (Mock)")

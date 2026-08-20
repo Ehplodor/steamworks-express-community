@@ -1,14 +1,14 @@
 # ==============================================================================
 # SteamWorks Express for Godot 4
 # File: res://addons/steamworks_express/steam_manager.gd
-# Version: 1.0.0
+# Version: 1.0.1
 # Description: Ultra-lightweight, zero-overhead GDScript wrapper around Steam API.
-# Features: Dynamic init, callbacks loop, Achievements, Stats, Cloud Save, Rich Presence.
+# Features: Dynamic init, cached callbacks loop, Achievements, Stats, Cloud Save, Rich Presence.
 # License: MIT
 # ==============================================================================
 extends Node
 
-const VERSION: String = "1.0.0"
+const VERSION: String = "1.0.1"
 
 # --- SIGNALS ---
 signal steam_initialized(success: bool, persona_name: String)
@@ -26,20 +26,27 @@ var is_mock_mode: bool = false
 var steam_id: int = 0
 var persona_name: String = "Offline User"
 
-# Mock storage for offline / testing without GodotSteam binaries
+# Internal caches and mock storage
 var _mock_achievements: Dictionary = {}
 var _mock_stats: Dictionary = {}
 var _mock_cloud_files: Dictionary = {}
 var _steam_ref: Object = null
+var _has_run_callbacks: bool = false
 
 func _ready() -> void:
 	if auto_initialize:
 		initialize_steam()
 
+func _notification(what: int) -> void:
+	# Automatically flush stats and achievements to Steam servers upon game exit or cleanup
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+		if is_steam_initialized and _steam_ref != null:
+			store_stats()
+
 func _process(_delta: float) -> void:
-	if is_steam_initialized and _steam_ref != null:
-		if _steam_ref.has_method("run_callbacks"):
-			_steam_ref.run_callbacks()
+	# Cached method execution eliminates reflection overhead every frame (60-240 FPS)
+	if _has_run_callbacks:
+		_steam_ref.run_callbacks()
 
 # ==============================================================================
 # 1. INITIALIZATION & CALLBACKS
@@ -50,11 +57,10 @@ func initialize_steam(custom_app_id: int = -1) -> bool:
 	if custom_app_id > 0:
 		app_id = custom_app_id
 		
-	# Check if GodotSteam singleton or class exists in current build
+	# Check if GodotSteam singleton or class exists in current engine build
 	if Engine.has_singleton("Steam"):
 		_steam_ref = Engine.get_singleton("Steam")
 	elif ClassDB.class_exists("Steam"):
-		# In some module builds, Steam is globally accessible
 		var global_steam = Callable(Engine, "get_singleton").call("Steam") if Engine.has_singleton("Steam") else null
 		_steam_ref = global_steam
 
@@ -67,15 +73,17 @@ func initialize_steam(custom_app_id: int = -1) -> bool:
 		if init_result:
 			is_steam_initialized = true
 			is_mock_mode = false
+			_has_run_callbacks = _steam_ref.has_method("run_callbacks")
 			_fetch_user_info()
 			_connect_steam_callbacks()
 			print("[SteamWorks Express v%s] Successfully initialized Steam API (AppID: %d)" % [VERSION, app_id])
 			steam_initialized.emit(true, persona_name)
 			return true
 
-	# Fallback to Mock/Offline mode
+	# Fallback to Mock/Offline mode (prevents crashes when running without GodotSteam)
 	is_steam_initialized = false
 	is_mock_mode = true
+	_has_run_callbacks = false
 	persona_name = "Dev User (Mock Mode)"
 	print("[SteamWorks Express v%s] GodotSteam not detected or Steam closed. Running in MOCK/OFFLINE mode." % VERSION)
 	steam_initialized.emit(false, persona_name)
@@ -101,24 +109,35 @@ func _try_steam_init() -> bool:
 	return false
 
 func _fetch_user_info() -> void:
-	if _steam_ref != null:
-		if _steam_ref.has_method("getSteamID"):
-			steam_id = _steam_ref.getSteamID()
-		if _steam_ref.has_method("getPersonaName"):
-			persona_name = _steam_ref.getPersonaName()
-		if _steam_ref.has_method("requestCurrentStats"):
-			_steam_ref.requestCurrentStats()
+	if _steam_ref == null:
+		return
+	if _steam_ref.has_method("getSteamID"):
+		steam_id = _steam_ref.getSteamID()
+	if _steam_ref.has_method("getPersonaName"):
+		persona_name = _steam_ref.getPersonaName()
+	if _steam_ref.has_method("requestCurrentStats"):
+		_steam_ref.requestCurrentStats()
 
 func _connect_steam_callbacks() -> void:
 	if _steam_ref == null:
 		return
-	# Connect overlay signal if available
+	# Connect overlay signal if available with multi-signature safety
 	if _steam_ref.has_signal("overlay_toggled"):
 		if not _steam_ref.overlay_toggled.is_connected(_on_overlay_toggled):
 			_steam_ref.overlay_toggled.connect(_on_overlay_toggled)
+	# Connect stats received signal if available
+	if _steam_ref.has_signal("current_stats_received"):
+		if not _steam_ref.current_stats_received.is_connected(_on_current_stats_received):
+			_steam_ref.current_stats_received.connect(_on_current_stats_received)
+	elif _steam_ref.has_signal("user_stats_received"):
+		if not _steam_ref.user_stats_received.is_connected(_on_current_stats_received):
+			_steam_ref.user_stats_received.connect(_on_current_stats_received)
 
-func _on_overlay_toggled(active: bool) -> void:
+func _on_overlay_toggled(active: bool, _user_active: bool = false) -> void:
 	overlay_toggled.emit(active)
+
+func _on_current_stats_received(_game_id: int = 0, _result: int = 0, _user_id: int = 0) -> void:
+	_fetch_user_info()
 
 # ==============================================================================
 # 2. ACHIEVEMENTS & STATS
@@ -233,6 +252,8 @@ func load_cloud_file(file_name: String) -> String:
 			var file_size: int = 0
 			if _steam_ref.has_method("getFileSize"):
 				file_size = _steam_ref.getFileSize(file_name)
+			if file_size <= 0:
+				return ""
 			var data = _steam_ref.fileRead(file_name, file_size)
 			
 			if typeof(data) == TYPE_DICTIONARY:

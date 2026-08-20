@@ -15,3 +15,9 @@ workflow_branches_v1_v2.md
 
 # Large release archives (optional: store in GitHub Releases instead)
 *.zip
+
+# Local QA Test Dashboards & Results (Private)
+tests_v*.html
+tests_v*.json
+qa_*.html
+qa_*.json
