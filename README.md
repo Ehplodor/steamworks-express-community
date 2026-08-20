@@ -1,11 +1,17 @@
-# ⚡ SteamWorks Express for Godot 4 (v1.0.0)
+# ⚡ SteamWorks Express (Community Edition v1.0.0)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Godot 4.x](https://img.shields.io/badge/Godot-4.x-blue.svg)](https://godotengine.org/)
+[![Itch.io](https://img.shields.io/badge/Itch.io-Download%20Free-fa5c5c.svg)](https://ehplodor.itch.io/steamworks-express-for-godot-4)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-Community%20Repo-181717.svg)](https://github.com/Ehplodor/steamworks-express-community)
 
 > **Ultra-lightweight, zero-config GDScript wrapper for Steamworks in Godot 4.**  
-> Add Steam Achievements, Stats, Cloud Save, and Rich Presence to your Godot 4 game in under 60 seconds — without complex C++ compilation or messy boilerplates.  
-> 📜 **Version History**: Included in package (`history.md`)  
-> 🛠️ **Developer Integration Guide**: Included in package (`advice2dev.md`)  
-> 🤖 **AI Agents Protocol**: Included in package (`AGENTS.md`)  
-> 📝 **Personal Notebook & Roadmap**: See [`notesperso.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/notesperso.md)
+> Add Steam Achievements, Stats, Cloud Save, and Rich Presence to your Godot 4 game in under 60 seconds — 100% Free and Open-Source.  
+> 
+> 🎮 **Download Free on Itch.io**: [ehplodor.itch.io/steamworks-express-for-godot-4](https://ehplodor.itch.io/steamworks-express-for-godot-4)  
+> 📜 **Version History**: [`history.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/history.md)  
+> 🛠️ **Developer Integration Guide**: [`advice2dev.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/advice2dev.md)  
+> 🤖 **AI Agents Protocol**: [`AGENTS.md`](file:///c:/Dev/SteamWorks%20Express%20for%20Godot%204/AGENTS.md)  
 
 ---
 
@@ -107,20 +113,31 @@ When running in the Godot Editor without GodotSteam binaries loaded or with Stea
 
 ---
 
-## 💼 Launch & Sales Strategy (1 000 € Goal / 30 Days)
+## 📦 Download & Support
 
-### Pricing & Distribution Model
-- **Regular Price**: ~12.99 € ($14.99 USD)
-- **Early Bird Offer**: 9.99 € for the first 30 purchases on Itch.io & Gumroad.
-- **Direct Payout**: Instant cashflow via Stripe/PayPal (avoiding store 60-day payout delays).
+SteamWorks Express (Community Edition) is **100% free and open-source** under the MIT License.
 
-### Upselling Services
-Add an optional tier or callout on your store page:
-> 🛠️ **Custom 48h Steam Integration Service** (€150)  
-> *Need help setting up your Steamworks dashboard, achievements, and cloud save directly in your game codebase? We'll integrate it for you in 48 hours.*  
-> *(3-4 requests double your income!)*
+- 🎮 **Itch.io Page**: [https://ehplodor.itch.io/steamworks-express-for-godot-4](https://ehplodor.itch.io/steamworks-express-for-godot-4)  
+  *(You can download the ready-to-use zip archive for free, or support development with a voluntary contribution!)*
+- 🌟 **GitHub Repository**: [https://github.com/Ehplodor/steamworks-express-community](https://github.com/Ehplodor/steamworks-express-community)
+- ⭐ Don't forget to **Star the repo** on GitHub if you find it helpful!
 
-### Marketing Channels
-- **r/godot**: Post a 45-second demo GIF showing "Add Steam Achievements to Godot 4 in 2 Minutes".
-- **Godot Official Discord**: Showcase in `#showcase` / `#tools`.
-- **Twitter/X**: `#godotengine` `#indiedev` `#gamedev`.
+---
+
+## 🚀 Upcoming: SteamWorks Express PRO
+
+Looking for advanced Steam features? The **PRO Edition** is in active development and will include:
+- 🌐 **P2P Multiplayer & Steam Sockets**: Low-latency peer-to-peer networking without dedicated servers.
+- 👥 **Steam Lobbies & Matchmaking**: Lobby creation, browser, filters, and friend invites via Steam Overlay.
+- 🎙️ **Steam Voice Chat**: Built-in compressed spatialized voice communication.
+- 🎨 **Plug & Play UI Components**: Drop-in leaderboard displays, achievement popups, and invite buttons.
+
+---
+
+## 🛠️ Need Custom 48h Steam Integration?
+
+Need help setting up your Steamworks Partner dashboard, achievements, leaderboard pipelines, and cloud save directly inside your game codebase?
+
+> 📧 **Custom 48h Steam Integration Service**  
+> Fast, turnkey integration into your Godot 4 project with zero hassle.  
+> Contact via Itch.io page or GitHub discussions!
