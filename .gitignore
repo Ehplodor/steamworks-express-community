@@ -1,0 +1,15 @@
+# Godot 4 cache and import files
+.godot/
+*.translation
+
+# OS / Editor temporary files
+*.tmp
+*~*.dll
+.DS_Store
+Thumbs.db
+
+# Local private notes & personal carnet
+notesperso.md
+
+# Large release archives (optional: store in GitHub Releases instead)
+*.zip
